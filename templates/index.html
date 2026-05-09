@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube Sentiment Analyzer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SEARCH SECTION -->
+
+        <div class="search-card">
+
+            <h1>Analyze YouTube Comments Instantly</h1>
+
+            <p>
+                AI powered sentiment analysis for YouTube comments
+            </p>
+
+            <form action="/scrap" method="POST">
+
+                <input
+                    type="text"
+                    name="youtube url"
+                    placeholder="Paste YouTube Video URL"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    onclick="showLoader()"
+                >
+                    Analyze Comments
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        {% if after_complete_message %}
+
+        <div class="success-message">
+
+            {{ after_complete_message }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- VIDEO INFO -->
+
+        {% if title %}
+
+        <div class="video-info-card">
+
+            <h2>{{ title }}</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <h3>Channel</h3>
+
+                    <p>{{ owner }}</p>
+
+                </div>
+
+                <div class="info-box">
+
+                    <h3>Total Comments</h3>
+
+                    <p>{{ comment_wo_replies }}</p>
+
+                </div>
+
+                <div class="info-box positive-box">
+
+                    <h3>Positive Comments</h3>
+
+                    <p>{{ positive_comment }}</p>
+
+                </div>
+
+                <div class="info-box negative-box">
+
+                    <h3>Negative Comments</h3>
+
+                    <p>{{ negative_comment }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- SPLIT SCREEN -->
+
+        <div class="sentiment-wrapper">
+
+
+            <!-- POSITIVE -->
+
+            <div class="sentiment-card positive-card">
+
+                <h2>Positive Comments</h2>
+
+                <div class="table-container">
+
+                    {% if pos_comments_csv %}
+
+                        {% for table in pos_comments_csv %}
+
+                            {{ table|safe }}
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- NEGATIVE -->
+
+            <div class="sentiment-card negative-card">
+
+                <h2>Negative Comments</h2>
+
+                <div class="table-container">
+
+                    {% if neg_comments_csv %}
+
+                        {% for table in neg_comments_csv %}
+
+                            {{ table|safe }}
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOADING SCREEN -->
+
+    <div id="loader-overlay" class="loader-overlay">
+
+        <div class="loader-box">
+
+            <div class="spinner"></div>
+
+            <h2>Fetching YouTube Comments...</h2>
+
+            <p>
+                This may take 2-5 minutes depending on comments.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function showLoader(){
+
+            document.getElementById(
+                "loader-overlay"
+            ).style.display = "flex";
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,5 +1,9 @@
 # YouTube Comment Insight Analyzer(sentiment_analysis)
 
+# Project Demonstration Video
+
+[Watch Project Demo Video](https://drive.google.com/file/d/1dkvvZ70ngJJn89EKPn2abP4vbF-rP-Me/view?usp=drive_link)
+
 ## Introduction
 
 YouTube Comment Insight Analyzer is a web-based sentiment analysis application that automatically collects comments from YouTube videos and classifies them into positive and negative sentiments using Natural Language Processing (NLP).
